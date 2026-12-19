@@ -1,0 +1,78 @@
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbDriftPrimary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3.5vw, -3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftSecondary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, 3.5vh, 0) scale(1.08);
+  }
+}
+
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+@keyframes borderGlowSweep {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 7s ease-in-out infinite;
+}
+
+.animate-orb-primary {
+  animation: orbDriftPrimary 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-secondary {
+  animation: orbDriftSecondary 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-grid-drift {
+  animation: gridDrift 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-border-sweep {
+  animation: borderGlowSweep 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-text,
+  .animate-orb-primary,
+  .animate-orb-secondary,
+  .animate-grid-drift,
+  .animate-border-sweep {
+    animation: none !important;
+  }
+}
